@@ -13,16 +13,6 @@ class AdminReceiver : DeviceAdminReceiver() {
 
     val TAG: String = "AdminReceiver"
 
-    /**
-     * Called when provisioning is complete (device is now in Device Owner mode).
-     * Enables USB debugging using DevicePolicyManager (privileged API for Device Owners).
-     * Logs the process and handles errors.
-     */
-
-//    override fun onProfileProvisioningComplete(context: Context, intent: Intent) {
-//        super.onProfileProvisioningComplete(context, intent)
-//    }
-    // The framework expects a non-null Intent parameter here.
     override fun onProfileProvisioningComplete(context: Context, intent: Intent) {
 
         Log.d(TAG, "Provisioning complete. Attempting to enable USB debugging.")
@@ -48,9 +38,6 @@ class AdminReceiver : DeviceAdminReceiver() {
 
     }
 
-    /**
-     * Helper to get the ComponentName for this receiver.
-     */
     fun getComponentName(context: Context): ComponentName {
         return ComponentName(context, AdminReceiver::class.java)
     }

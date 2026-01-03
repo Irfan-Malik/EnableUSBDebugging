@@ -13,16 +13,7 @@ import java.io.File
 import java.io.FileInputStream
 import java.security.MessageDigest
 
-/**
- * Activity invoked by the system during QR-code provisioning.
- * It validates the APK checksum (if provided in the provisioning extras) and
- * attempts to enable USB debugging once Device Owner is confirmed.
- *
- * Notes:
- * - The system starts this activity with action "android.app.action.PROVISION_MANAGED_DEVICE".
- * - The provisioning extras may include the checksum under
- *   "android.app.extra.PROVISIONING_DEVICE_ADMIN_PACKAGE_CHECKSUM".
- */
+
 class ProvisioningActivity : ComponentActivity() {
 
     private val TAG = "ProvisioningActivity"
@@ -61,8 +52,6 @@ class ProvisioningActivity : ComponentActivity() {
                     sb.append(msg)
                     tv.text = sb.toString()
 
-                    // Kill the process to make provisioning fail early.
-                    // The Setup Wizard should see the provisioning activity crash and abort provisioning.
                     Process.killProcess(Process.myPid())
                     return
                 } else {
@@ -103,11 +92,6 @@ class ProvisioningActivity : ComponentActivity() {
         // We keep the activity short-lived; Setup Wizard will continue.
     }
 
-    /**
-     * Validates the installed APK's SHA-256 checksum against the value from provisioning extras.
-     * Supports both hex (64 chars) and base64 checksum formats. The provisioning checksum may be
-     * prefixed with "sha256:".
-     */
     private fun validateInstalledApkChecksum(pkg: String, checksumExtra: String): Boolean {
         val provided = checksumExtra.removePrefix("sha256:")
         val pm = packageManager
